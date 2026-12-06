@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import Link from 'next/link'
 
 // Simplified continent outlines [lat, lon]
 const CONTINENTS: [number, number][][] = [
@@ -66,10 +67,12 @@ function makeTrees(W: number): TreeSpec[] {
 }
 
 export default function HeroSection({
-  isDark, setIsDark,
+  isDark, setIsDark, embedded = false,
 }: {
   isDark: boolean
   setIsDark: (fn: (v: boolean) => boolean) => void
+  /** True when shown inside /experiments, where a fixed top bar already occupies the top of the screen. */
+  embedded?: boolean
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
 
@@ -436,14 +439,15 @@ export default function HeroSection({
         }}
       />
 
-      <nav className="absolute top-7 left-0 right-0 flex items-center justify-between px-8 z-20">
+      <nav className={`absolute ${embedded ? 'top-44' : 'top-7'} left-0 right-0 flex items-center justify-between px-8 z-20`}>
         <span className="text-[10px] tracking-[0.3em] uppercase font-bold transition-colors duration-700"
           style={{ color: warm ? 'rgba(100,60,5,0.55)' : 'rgba(255,255,255,0.22)' }}>JF</span>
 
         <div className="flex items-center gap-7">
           <div className="flex gap-7 text-[10px] font-bold tracking-[0.22em] uppercase">
-            {['Projects','Skills','Experience','Contact'].map(l => (
-              <a key={l} href={`#${l.toLowerCase()}`}
+            {/* These sections live on the home page, so link there (there is no Skills/Experience section on /) */}
+            {['Projects','About','Contact'].map(l => (
+              <a key={l} href={`/#${l.toLowerCase()}`}
                 className="transition-colors duration-700 hover:opacity-80"
                 style={{ color: warm ? 'rgba(100,60,5,0.4)' : 'rgba(255,255,255,0.17)' }}>
                 {l}
@@ -512,22 +516,22 @@ export default function HeroSection({
           </p>
           <div className="flex gap-3 justify-center animate-fade-up"
             style={{ animationDelay:'1900ms', opacity:0, animationFillMode:'forwards' }}>
-            <a href="#projects"
+            <Link href="/#projects"
               className="px-8 py-3.5 rounded-full font-black text-sm transition-all duration-700 tracking-wide"
               style={{
                 background: warm ? '#1a0f00' : '#fff',
                 color: warm ? '#f5e0b0' : '#000',
               }}>
               See My Work →
-            </a>
-            <a href="#contact"
+            </Link>
+            <Link href="/#contact"
               className="px-8 py-3.5 rounded-full text-sm font-medium transition-all duration-700"
               style={{
                 border: warm ? '1px solid rgba(100,60,5,0.18)' : '1px solid rgba(255,255,255,0.07)',
                 color: warm ? 'rgba(100,60,5,0.45)' : 'rgba(255,255,255,0.22)',
               }}>
               Contact
-            </a>
+            </Link>
           </div>
         </div>
       </div>

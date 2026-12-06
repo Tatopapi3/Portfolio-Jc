@@ -5,9 +5,28 @@ import * as THREE from 'three'
 
 interface Props {
   isDark: boolean
+  /** Horizontal / vertical resting position in scene units (default: right-side accent). */
+  offsetX?: number
+  offsetY?: number
+  /** Multiplier on dot size. 1 = the original accent-layer size; ~0.03 = small crisp dots. */
+  pointSize?: number
+  /** Multiplier on dot opacity. */
+  brightness?: number
+  /** Multiplier on how strongly the orb turns and drifts toward the mouse. */
+  motion?: number
+  /** Overall size multiplier. */
+  size?: number
 }
 
-export default function ParticleOrb({ isDark }: Props) {
+export default function ParticleOrb({
+  isDark,
+  offsetX = 1.4,
+  offsetY = -0.1,
+  pointSize = 1,
+  brightness = 1,
+  motion = 1,
+  size = 1,
+}: Props) {
   const mountRef = useRef<HTMLDivElement>(null)
   const isDarkRef = useRef(isDark)
 
@@ -71,12 +90,14 @@ export default function ParticleOrb({ isDark }: Props) {
     const vertexShader = /* glsl */`
       attribute float aSize;
       attribute float aOpacity;
+      uniform float uPointScale;
+      uniform float uBrightness;
       varying float vOpacity;
 
       void main() {
-        vOpacity = aOpacity;
+        vOpacity = min(aOpacity * uBrightness, 1.0);
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        gl_PointSize = aSize * (320.0 / -mv.z);
+        gl_PointSize = max(aSize * (320.0 / -mv.z) * uPointScale, 1.5);
         gl_Position  = projectionMatrix * mv;
       }
     `
@@ -98,7 +119,11 @@ export default function ParticleOrb({ isDark }: Props) {
     const material = new THREE.ShaderMaterial({
       vertexShader,
       fragmentShader,
-      uniforms: { uColor: { value: new THREE.Color('#ffffff') } },
+      uniforms: {
+        uColor: { value: new THREE.Color('#ffffff') },
+        uPointScale: { value: pointSize },
+        uBrightness: { value: brightness },
+      },
       transparent: true,
       depthWrite: false,
       blending: THREE.AdditiveBlending,
@@ -106,8 +131,8 @@ export default function ParticleOrb({ isDark }: Props) {
 
     const particles = new THREE.Points(geometry, material)
     // Position orb on the right side of the viewport
-    particles.position.x = 1.4
-    particles.position.y = -0.1
+    particles.position.x = offsetX
+    particles.position.y = offsetY
     particles.scale.setScalar(0.01)
     scene.add(particles)
 
@@ -142,20 +167,23 @@ export default function ParticleOrb({ isDark }: Props) {
       if (introProgress < 1) {
         introProgress = Math.min(1, introProgress + 0.006)
         const ease = 1 - Math.pow(1 - introProgress, 4) // expo-out
-        particles.scale.setScalar(ease)
+        particles.scale.setScalar(ease * size)
       }
 
       // Smooth mouse follow
-      currentX += (mouseX - currentX) * 0.035
-      currentY += (mouseY - currentY) * 0.035
+      currentX += (mouseX - currentX) * 0.06
+      currentY += (mouseY - currentY) * 0.06
 
-      particles.rotation.y = currentX * 0.45 + t * 0.055
-      particles.rotation.x = currentY * 0.28
+      // Turn toward the cursor and drift slightly toward it, on top of a slow idle spin
+      particles.rotation.y = currentX * 0.45 * motion + t * 0.08
+      particles.rotation.x = -currentY * 0.28 * motion
+      particles.position.x = offsetX + currentX * 0.25 * (motion - 1)
+      particles.position.y = offsetY + currentY * 0.18 * (motion - 1)
 
       // Breathing
       if (introProgress >= 1) {
         const breathe = 1 + Math.sin(t * 0.55) * 0.016
-        particles.scale.setScalar(breathe)
+        particles.scale.setScalar(breathe * size)
       }
 
       // Color sync with isDark

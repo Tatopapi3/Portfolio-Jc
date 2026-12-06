@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import Link from 'next/link'
 
 interface Props { onSwitch: () => void }
 
@@ -98,7 +99,7 @@ export default function HeroLight({ onSwitch }: Props) {
       {/* Style toggle */}
       <button
         onClick={onSwitch}
-        className="absolute top-5 right-6 z-20 text-xs font-semibold px-3 py-1.5 rounded-full bg-black/8 hover:bg-black/14 border border-black/10 text-slate-500 hover:text-slate-800 transition-all"
+        className="absolute top-32 right-6 z-20 text-xs font-semibold px-4 py-2 rounded-full bg-black/8 hover:bg-black/14 border border-black/10 text-slate-500 hover:text-slate-800 transition-all"
       >
         ◑ Dark mode
       </button>
@@ -107,8 +108,9 @@ export default function HeroLight({ onSwitch }: Props) {
       <nav className="absolute top-0 left-0 right-0 flex items-center justify-between px-8 py-5 z-10">
         <span className="font-bold text-slate-800 text-sm tracking-widest uppercase">JF</span>
         <div className="flex items-center gap-6 text-sm text-slate-500 mr-28">
-          {['#projects','#experience','#skills','#contact'].map(h => (
-            <a key={h} href={h} className="hover:text-slate-900 transition-colors capitalize">{h.slice(1)}</a>
+          {/* These sections live on the home page, not on /experiments, so link there */}
+          {[['Projects', '/#projects'], ['About', '/#about'], ['Contact', '/#contact']].map(([label, href]) => (
+            <a key={href} href={href} className="hover:text-slate-900 transition-colors">{label}</a>
           ))}
         </div>
       </nav>
@@ -129,12 +131,12 @@ export default function HeroLight({ onSwitch }: Props) {
           Now shipping AI-powered products through Pursuit&apos;s AI Copilot program.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <a href="#projects" className="bg-indigo-600 hover:bg-indigo-700 text-white px-7 py-3 rounded-xl font-semibold text-sm transition-colors shadow-lg shadow-indigo-200">
+          <Link href="/#projects" className="bg-indigo-600 hover:bg-indigo-700 text-white px-7 py-3 rounded-xl font-semibold text-sm transition-colors shadow-lg shadow-indigo-200">
             View Projects
-          </a>
-          <a href="#contact" className="bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 px-7 py-3 rounded-xl font-semibold text-sm transition-all shadow-sm">
+          </Link>
+          <Link href="/#contact" className="bg-white hover:bg-slate-50 border border-slate-200 hover:border-slate-300 text-slate-700 px-7 py-3 rounded-xl font-semibold text-sm transition-all shadow-sm">
             Get in Touch
-          </a>
+          </Link>
         </div>
       </div>
 

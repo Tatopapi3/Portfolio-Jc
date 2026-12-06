@@ -3,19 +3,7 @@
 import { useState } from 'react'
 import { motion, AnimatePresence, type Transition } from 'framer-motion'
 import { Brain, Trophy, Snowflake, Building2, Wand2, Zap, FileSearch, Mail, Menu, X } from 'lucide-react'
-
-/* ─── Inline brand icons (not in this lucide-react build) ──────────────── */
-const GithubIcon = ({ size = 20 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 2C6.477 2 2 6.484 2 12.021c0 4.428 2.865 8.184 6.839 9.504.5.092.682-.217.682-.482 0-.237-.009-.868-.013-1.703-2.782.605-3.369-1.342-3.369-1.342-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.004.07 1.532 1.032 1.532 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.026 2.747-1.026.546 1.378.202 2.397.1 2.65.64.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.2 22 16.447 22 12.021 22 6.484 17.523 2 12 2z"/>
-  </svg>
-)
-
-const LinkedinIcon = ({ size = 20 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-  </svg>
-)
+import { GithubIcon, LinkedinIcon } from './components/BrandIcons'
 
 /* ─── Project data ──────────────────────────────────────────────────────── */
 const PROJECTS = [
@@ -29,6 +17,7 @@ const PROJECTS = [
     tag:       'Claude API · RAG · Won 2×',
     tags:      ['Claude API', 'RAG', 'Next.js'],
     link:      'https://home-block-amplified.lovable.app',
+    repo:      'https://github.com/Tatopapi3/Amplif.ai',
   },
   {
     icon:      <Snowflake size={20} className="text-sky-300" />,
@@ -39,7 +28,8 @@ const PROJECTS = [
     descHero:  'Connecting elderly & disabled neighbors with local snow-removal help',
     tag:       'React · Node.js · Won',
     tags:      ['React', 'TypeScript', 'Node.js', 'Express'],
-    link:      'https://github.com/Tatopapi3/Snow-Angel',
+    link:      'https://snow-angel.vercel.app/',
+    repo:      'https://github.com/Tatopapi3/Snow-Angel',
   },
   {
     icon:      <Building2 size={20} className="text-orange-400" />,
@@ -51,6 +41,8 @@ const PROJECTS = [
     tag:       'Cloudflare Workers · D1 · Leaflet',
     tags:      ['Cloudflare Workers', 'D1', 'Leaflet', 'NYC Open Data'],
     link:      'https://property-os-morning-briefing.property-os.workers.dev',
+    // Team repo is private, so no source link. The live app opens to a sign-in screen.
+    note:      'Team build. The live app opens to a sign-in screen, so create an account to explore it.',
   },
   {
     icon:      <Wand2 size={20} className="text-violet-400" />,
@@ -62,17 +54,19 @@ const PROJECTS = [
     tag:       'Next.js · Claude API · Supabase',
     tags:      ['Next.js', 'Claude API', 'Supabase'],
     link:      'https://vibepath-olive.vercel.app',
+    repo:      'https://github.com/Tatopapi3/VibePath',
   },
   {
     icon:      <Zap size={20} className="text-green-400" />,
     iconLarge: <Zap size={32} className="text-green-400" />,
     iconColor: 'text-green-400/60',
     title:     'Clean Hour',
-    desc:      'Real-time grid carbon intensity + pricing across 3 US grids',
+    desc:      'Tells you the best hour today to run appliances or charge devices, using live grid carbon intensity and electricity price for California, Texas and New York',
     descHero:  'Tells you when clean energy is actually worth it, by the hour',
     tag:       'Next.js · EIA API · PWA',
     tags:      ['Next.js', 'EIA Open Data', 'PWA'],
     link:      'https://clean-hour.vercel.app',
+    repo:      'https://github.com/Tatopapi3/clean-hour',
   },
   {
     icon:      <FileSearch size={20} className="text-rose-400" />,
@@ -84,17 +78,20 @@ const PROJECTS = [
     tag:       'Python · Claude API · Strands',
     tags:      ['Python', 'Claude API', 'Strands Agents'],
     link:      'https://github.com/Tatopapi3/talentflow-agent',
+    note:      'Runs locally, no hosted demo. Setup and a test suite are in the README.',
   },
   {
     icon:      <Brain size={20} className="text-cyan-400" />,
     iconLarge: <Brain size={32} className="text-cyan-400" />,
     iconColor: 'text-cyan-400/60',
-    title:     'Moundvisit AI',
-    desc:      'AI baseball mechanics coaching for developing pitchers',
-    descHero:  'Baseball mechanics coaching powered by AI',
-    tag:       'Next.js · Claude API · Supabase',
-    tags:      ['Next.js', 'Claude API', 'Supabase', 'Vercel'],
-    link:      'https://mound-visit-ai.vercel.app',
+    title:     'Mentorful',
+    desc:      'Matches teachers into peer co-mentoring pairs and shows principals privacy-safe proof that collaboration grew over the school year',
+    descHero:  'Peer teacher co-mentoring, matched, tracked and reported',
+    tag:       'Next.js · Supabase · TypeScript',
+    tags:      ['Next.js', 'Supabase', 'TypeScript', 'PowerPoint/PDF reports'],
+    link:      'https://team-mentorful-demo.vercel.app',
+    repo:      'https://github.com/Tatopapi3/mentorful-app',
+    note:      'Capstone for a real edtech client, built as tech lead of a 4-person team. The demo is protected by an access code because it is client work. Contact me for the code.',
   },
 ] as const
 
@@ -114,7 +111,7 @@ const STOPS = [
   {
     video: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_081042_df7202bf-bd80-4b2b-bbc6-1f09ba2870e9.mp4',
     title: 'Building in Production',
-    subtitle: 'VibePath, Clean Hour, TalentFlow, Property-OS, Moundvisit AI — five real, shipped products, not portfolio filler.',
+    subtitle: 'VibePath, Clean Hour, TalentFlow, Property-OS, Mentorful — five real, shipped products, not portfolio filler.',
   },
   {
     video: 'https://videos.pexels.com/video-files/3029469/3029469-hd_1920_1080_24fps.mp4',
@@ -154,6 +151,10 @@ export default function Home() {
   // "Deep Woods" (index 2) is the one video where the hero content flips to a dark palette
   const isDark = activeVideo === 2
   const heroColor = isDark ? '#182C41' : '#ffffff'
+  // The background videos change under the text, so give it a halo that contrasts with
+  // the active text colour (light halo behind the dark text, dark halo behind white text).
+  const textShadow = isDark ? '0 1px 14px rgba(255,255,255,0.7)' : '0 1px 14px rgba(0,0,0,0.6)'
+  const glassBacking = isDark ? 'rgba(255,255,255,0.38)' : 'rgba(0,0,0,0.30)'
 
   const switchVideo = (i: number) => {
     if (i === activeVideo || isTransitioning) return
@@ -394,14 +395,23 @@ export default function Home() {
               >
                 <h1
                   className="text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.1] tracking-tight mb-6 max-w-4xl"
-                  style={{ fontFamily: "'Instrument Serif', serif", fontStyle: 'italic' }}
+                  style={{ fontFamily: "'Instrument Serif', serif", fontStyle: 'italic', textShadow }}
                 >
                   {STOPS[activeVideo].title}
                 </h1>
 
+                {/* Semi-opaque glass panel + heavier weight so the copy stays readable
+                    as the video behind it changes */}
                 <p
-                  className="text-base max-w-xl mb-10 font-light leading-relaxed"
-                  style={{ fontFamily: 'system-ui, sans-serif', color: heroColor, opacity: 0.75 }}
+                  className="text-base max-w-xl mb-10 font-medium leading-relaxed rounded-2xl px-6 py-4"
+                  style={{
+                    fontFamily: 'system-ui, sans-serif',
+                    color: heroColor,
+                    textShadow,
+                    background: glassBacking,
+                    backdropFilter: 'blur(6px)',
+                    WebkitBackdropFilter: 'blur(6px)',
+                  }}
                 >
                   {STOPS[activeVideo].subtitle}
                 </p>
@@ -429,12 +439,13 @@ export default function Home() {
                     style={{
                       fontFamily: 'system-ui, sans-serif',
                       color: heroColor,
-                      opacity: active ? 1 : 0.5,
+                      opacity: active ? 1 : 0.8,
+                      textShadow,
                       borderColor: active ? heroColor : 'transparent',
-                      fontWeight: active ? 700 : 400,
+                      fontWeight: active ? 700 : 500,
                     }}
-                    onMouseEnter={e => { if (!active) e.currentTarget.style.opacity = '0.8' }}
-                    onMouseLeave={e => { if (!active) e.currentTarget.style.opacity = '0.5' }}
+                    onMouseEnter={e => { if (!active) e.currentTarget.style.opacity = '1' }}
+                    onMouseLeave={e => { if (!active) e.currentTarget.style.opacity = '0.8' }}
                   >
                     {s.title}
                   </button>
@@ -446,8 +457,8 @@ export default function Home() {
           {/* ── Bottom stats ─────────────────────────────────────────────── */}
           <div className="pb-8 px-6 flex justify-center">
             <div
-              className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center text-white/70 text-xs sm:text-sm"
-              style={{ fontFamily: 'system-ui, sans-serif' }}
+              className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center text-white/90 text-xs sm:text-sm font-medium"
+              style={{ fontFamily: 'system-ui, sans-serif', textShadow: '0 1px 10px rgba(0,0,0,0.65)' }}
             >
               {STATS.map((s, i) => (
                 <span key={s} className="flex items-center gap-3 sm:gap-4">
@@ -484,7 +495,7 @@ export default function Home() {
             <motion.div
               key={p.title}
               {...fadeUp(i * 0.15)}
-              className="liquid-glass rounded-2xl p-8 mb-6 flex items-start gap-6 hover:bg-white/5 transition-all cursor-pointer"
+              className="liquid-glass rounded-2xl p-8 mb-6 flex items-start gap-6 hover:bg-white/5 transition-all"
             >
               {/* Large icon */}
               <div className="liquid-glass rounded-2xl p-4 shrink-0">
@@ -509,16 +520,32 @@ export default function Home() {
                   ))}
                 </div>
 
-                {'link' in p && p.link && (
-                  <a
-                    href={p.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-white/40 hover:text-white text-sm mt-4 transition-colors w-fit cursor-pointer inline-block"
-                  >
-                    {p.link.includes('github.com') ? 'View on GitHub →' : 'Visit live site →'}
-                  </a>
+                {'note' in p && p.note && (
+                  <p className="text-white/55 text-sm leading-relaxed mt-3 max-w-xl">{p.note}</p>
                 )}
+
+                <div className="flex flex-wrap gap-x-6 gap-y-2 mt-4">
+                  {'link' in p && p.link && (
+                    <a
+                      href={p.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/70 hover:text-white text-sm transition-colors w-fit inline-block"
+                    >
+                      {p.link.includes('github.com') ? 'View on GitHub →' : 'Visit live site →'}
+                    </a>
+                  )}
+                  {'repo' in p && p.repo && (
+                    <a
+                      href={p.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-white/45 hover:text-white text-sm transition-colors w-fit inline-block"
+                    >
+                      Source on GitHub →
+                    </a>
+                  )}
+                </div>
               </div>
             </motion.div>
           ))}
@@ -611,9 +638,14 @@ export default function Home() {
             >
               Get In Touch →
             </button>
-            <button className="liquid-glass rounded-full px-8 py-4 text-white/70 hover:text-white hover:bg-white/5 transition-colors">
+            <a
+              href="/Juan_Fernandez_Resume.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="liquid-glass rounded-full px-8 py-4 text-white/70 hover:text-white hover:bg-white/5 transition-colors"
+            >
               View Resume
-            </button>
+            </a>
           </motion.div>
 
           <motion.div

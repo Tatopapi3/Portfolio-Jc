@@ -5,9 +5,14 @@ import dynamic from 'next/dynamic'
 
 const HeroToggle = dynamic(() => import('../components/HeroToggle'), { ssr: false })
 const VantaHero = dynamic(() => import('../components/VantaHero'), { ssr: false })
-const ParticleOrb = dynamic(() => import('../components/ParticleOrb'), { ssr: false })
+const UnisphereHero = dynamic(() => import('../components/sections/HeroSection'), { ssr: false })
 
 const EXPERIMENTS = [
+  {
+    id: 'globe',
+    label: 'Unisphere Globe',
+    description: 'The original hero: a spinning wireframe Unisphere over the Flushing Meadows pool in Queens, with water jets, NYC landmarks on the globe, and my photo in the middle.',
+  },
   {
     id: 'toggle',
     label: 'Dark / Light Toggle',
@@ -18,17 +23,13 @@ const EXPERIMENTS = [
     label: 'Canvas Aurora',
     description: 'A hand-rolled canvas animation (glowing blobs + drifting particles) — an earlier hero exploration before the current train-stop video design.',
   },
-  {
-    id: 'orb',
-    label: 'Particle Orb',
-    description: 'A mouse-reactive Three.js particle sphere (14,000 points on a Fibonacci distribution), originally built as an accent layer rather than a full hero.',
-  },
 ] as const
 
 type ExperimentId = (typeof EXPERIMENTS)[number]['id']
 
 export default function ExperimentsPage() {
-  const [active, setActive] = useState<ExperimentId>('toggle')
+  const [active, setActive] = useState<ExperimentId>('globe')
+  const [globeDark, setGlobeDark] = useState(true)
   const current = EXPERIMENTS.find(e => e.id === active)!
 
   return (
@@ -37,9 +38,11 @@ export default function ExperimentsPage() {
         @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
       `}</style>
 
-      {/* Top bar */}
-      <div className="fixed top-0 left-0 right-0 z-30 px-6 py-5 flex flex-col gap-3 bg-gradient-to-b from-black/80 to-transparent">
-        <div className="flex items-center justify-between max-w-5xl mx-auto w-full">
+      {/* Top bar. pointer-events-none on the bar itself so it never swallows clicks
+          meant for the experiment underneath (it used to cover the dark/light toggle);
+          the interactive rows below opt back in with pointer-events-auto. */}
+      <div className="fixed top-0 left-0 right-0 z-30 px-6 py-5 flex flex-col gap-3 bg-gradient-to-b from-black/80 to-transparent pointer-events-none">
+        <div className="flex items-center justify-between max-w-5xl mx-auto w-full pointer-events-auto">
           <a
             href="/"
             className="text-white/70 hover:text-white text-sm transition-colors"
@@ -55,7 +58,7 @@ export default function ExperimentsPage() {
           </span>
         </div>
 
-        <div className="flex flex-wrap gap-2 justify-center max-w-5xl mx-auto w-full">
+        <div className="flex flex-wrap gap-2 justify-center max-w-5xl mx-auto w-full pointer-events-auto">
           {EXPERIMENTS.map(exp => (
             <button
               key={exp.id}
@@ -73,28 +76,20 @@ export default function ExperimentsPage() {
           ))}
         </div>
 
-        <p
-          className="text-center text-xs sm:text-sm text-white/40 max-w-md mx-auto"
-          style={{ fontFamily: 'system-ui, sans-serif' }}
-        >
-          {current.description}
-        </p>
       </div>
+
+      {/* Caption lives at the bottom so it never sits on top of the hero artwork */}
+      <p
+        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[min(28rem,calc(100vw-9rem))] text-center text-xs sm:text-sm text-white/55 pointer-events-none [text-shadow:0_1px_8px_rgba(0,0,0,0.9)]"
+        style={{ fontFamily: 'system-ui, sans-serif' }}
+      >
+        {current.description}
+      </p>
 
       {/* Active experiment */}
       {active === 'toggle' && <HeroToggle />}
       {active === 'vanta' && <VantaHero />}
-      {active === 'orb' && (
-        <div className="relative h-screen w-full bg-[#0a0a12] flex items-center justify-center overflow-hidden">
-          <ParticleOrb isDark />
-          <p
-            className="relative z-10 text-white/30 text-xs sm:text-sm"
-            style={{ fontFamily: 'system-ui, sans-serif' }}
-          >
-            Move your mouse — the orb follows
-          </p>
-        </div>
-      )}
+      {active === 'globe' && <UnisphereHero isDark={globeDark} setIsDark={setGlobeDark} embedded />}
     </div>
   )
 }

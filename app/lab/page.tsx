@@ -25,7 +25,7 @@ const PROJECTS = [
     num: '02', year: '2026',
     title: 'SnowAngel',
     Icon: Snowflake, iconClass: 'text-sky-300',
-    href: 'https://github.com/Tatopapi3/Snow-Angel',
+    href: 'https://snow-angel.vercel.app/',
     items: [
       'Accessibility-first snow removal marketplace',
       'Connects elderly & disabled neighbors with local helpers',

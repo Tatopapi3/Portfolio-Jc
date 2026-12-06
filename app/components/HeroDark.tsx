@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
+import Link from 'next/link'
 
 interface Props { onSwitch: () => void }
 
@@ -83,7 +84,7 @@ export default function HeroDark({ onSwitch }: Props) {
       {/* Style toggle */}
       <button
         onClick={onSwitch}
-        className="absolute top-5 right-6 z-20 text-xs font-semibold px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/70 hover:text-white transition-all"
+        className="absolute top-32 right-6 z-20 text-xs font-semibold px-4 py-2 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white/70 hover:text-white transition-all"
       >
         ☀ Light mode
       </button>
@@ -92,8 +93,9 @@ export default function HeroDark({ onSwitch }: Props) {
       <nav className="absolute top-0 left-0 right-0 flex items-center justify-between px-8 py-5 z-10">
         <span className="font-bold text-white text-sm tracking-widest uppercase">JF</span>
         <div className="flex items-center gap-6 text-sm text-slate-400 mr-28">
-          {['#projects','#experience','#skills','#contact'].map(h => (
-            <a key={h} href={h} className="hover:text-white transition-colors capitalize">{h.slice(1)}</a>
+          {/* These sections live on the home page, not on /experiments, so link there */}
+          {[['Projects', '/#projects'], ['About', '/#about'], ['Contact', '/#contact']].map(([label, href]) => (
+            <a key={href} href={href} className="hover:text-white transition-colors">{label}</a>
           ))}
         </div>
       </nav>
@@ -110,12 +112,12 @@ export default function HeroDark({ onSwitch }: Props) {
           Now shipping AI-powered products through Pursuit&apos;s AI Copilot program.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <a href="#projects" className="bg-violet-600 hover:bg-violet-700 text-white px-7 py-3 rounded-xl font-semibold text-sm transition-colors shadow-lg shadow-violet-900/50">
+          <Link href="/#projects" className="bg-violet-600 hover:bg-violet-700 text-white px-7 py-3 rounded-xl font-semibold text-sm transition-colors shadow-lg shadow-violet-900/50">
             View Projects
-          </a>
-          <a href="#contact" className="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white px-7 py-3 rounded-xl font-semibold text-sm transition-all">
+          </Link>
+          <Link href="/#contact" className="bg-white/5 hover:bg-white/10 border border-white/10 hover:border-white/20 text-white px-7 py-3 rounded-xl font-semibold text-sm transition-all">
             Get in Touch
-          </a>
+          </Link>
         </div>
       </div>
 

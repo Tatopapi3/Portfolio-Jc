@@ -1,6 +1,9 @@
 @import "tailwindcss";
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+/* NOTE: no `* { margin: 0; padding: 0 }` reset here. Tailwind v4's preflight
+   already does it inside @layer base, and an unlayered reset like that beats
+   every layered utility (px-*, py-*, mx-auto, mb-*, ...), which left nav bars,
+   buttons and cards with zero padding and text flush against the viewport. */
 
 html {
   scroll-snap-type: y mandatory;

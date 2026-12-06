@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Outfit } from "next/font/google";
 import "./globals.css";
+import ContactDock from "./components/ContactDock";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -21,7 +22,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${outfit.variable} antialiased`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <ContactDock />
+      </body>
     </html>
   );
 }

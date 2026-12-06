@@ -34,7 +34,7 @@ const projects = [
     tech: ['React', 'TypeScript', 'Node.js', 'Express'],
     badge: '🏆 Won',
     accent: '#a855f7',
-    link: 'https://github.com/Tatopapi3/Snow-Angel',
+    link: 'https://snow-angel.vercel.app/',
   },
   {
     name: 'The Next Chapter',
