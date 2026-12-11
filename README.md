@@ -2,7 +2,7 @@
 
 **Live: [juanfernandez-portfolio.vercel.app](https://juanfernandez-portfolio.vercel.app)**
 
-Personal developer portfolio for Juan Fernandez — AI developer & technical recruiter based in NYC.
+Personal developer portfolio for Juan Fernandez — AI product engineer & technical recruiter based in NYC.
 
 ## Cycle builds
 

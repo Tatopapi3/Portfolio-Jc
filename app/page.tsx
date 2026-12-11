@@ -116,7 +116,7 @@ const STOPS = [
   {
     video: 'https://videos.pexels.com/video-files/3029469/3029469-hd_1920_1080_24fps.mp4',
     title: "What's Next",
-    subtitle: "Open to AI developer roles, freelance projects, and collaborations that push what's possible.",
+    subtitle: "Open to AI product engineer roles, freelance projects, and collaborations that push what's possible.",
   },
 ] as const
 
@@ -379,7 +379,7 @@ export default function Home() {
             {/* Badge */}
             <div className="liquid-glass rounded-full px-4 py-2 mb-8">
               <span className="text-sm" style={{ fontFamily: 'system-ui, sans-serif', color: heroColor, opacity: 0.85 }}>
-                AI Developer &amp; Technical Recruiter · NYC
+                AI Product Engineer &amp; Technical Recruiter · NYC
               </span>
             </div>
 
@@ -578,7 +578,7 @@ export default function Home() {
           >
             6 years placing software engineers and AI practitioners at
             high-growth startups. Now building the tools I always wished
-            existed. Technical recruiter by day, AI developer by night.
+            existed. Technical recruiter by day, AI product engineer by night.
           </motion.p>
 
           <motion.div
@@ -624,7 +624,7 @@ export default function Home() {
             {...fadeUp(0.15)}
             className="text-white/50 text-base mb-12"
           >
-            Open to AI developer roles, freelance projects, and
+            Open to AI product engineer roles, freelance projects, and
             collaborations that push what&apos;s possible.
           </motion.p>
 

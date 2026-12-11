@@ -512,7 +512,7 @@ export default function HeroSection({
             style={{ fontSize:'clamp(0.82rem,1.4vw,1rem)', lineHeight:1.75, fontWeight:300,
               color: warm ? 'rgba(100,60,5,0.38)' : 'rgba(255,255,255,0.17)',
               animationDelay:'1700ms', opacity:0, animationFillMode:'forwards' }}>
-            Full-stack AI engineer.<br />Building products that didn&apos;t exist yesterday.
+            Full-stack AI product engineer.<br />Building products that didn&apos;t exist yesterday.
           </p>
           <div className="flex gap-3 justify-center animate-fade-up"
             style={{ animationDelay:'1900ms', opacity:0, animationFillMode:'forwards' }}>

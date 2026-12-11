@@ -259,7 +259,7 @@ function Hero() {
             transition={{ delay: 0.8, duration: 0.7, ease: 'easeOut' } as Transition}
             className="text-[#DEDBC8]/70 text-sm font-light leading-relaxed"
           >
-            an AI developer &amp; technical recruiter. I have skills in AI
+            an AI product engineer &amp; technical recruiter. I have skills in AI
             development, technical recruiting, and building products that
             solve real problems.
           </motion.p>
@@ -555,7 +555,7 @@ function Experience() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   const roles = [
-    { year: '2025–Now', title: 'AI Developer',         company: 'Independent'        },
+    { year: '2025–Now', title: 'AI Product Engineer',        company: 'Independent'        },
     { year: '2019–Now', title: 'Technical Recruiter',  company: 'LN Talent Partners' },
     { year: '2026',     title: 'Hackathon Winner × 2', company: 'Amplif.ai · NYC'    },
   ]
@@ -660,7 +660,7 @@ function Contact() {
               className="text-[#DEDBC8]/40 text-sm font-light max-w-sm leading-relaxed"
               style={{ fontFamily: "'Almarai', sans-serif" }}
             >
-              Open to AI developer roles, freelance projects, and
+              Open to AI product engineer roles, freelance projects, and
               collaborations. Based in NYC, building remotely.
             </p>
           </div>
