@@ -153,7 +153,7 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
   { label: 'Experiments', href: '/experiments' },
 ]
-const STATS = ['7 Years in Tech Recruiting', '2× Hackathon Winner', 'NYC-Based']
+const STATS = ['7 Years in Tech Recruiting', '3× Hackathon Winner', 'NYC-Based']
 
 const goToEmail = () => { window.location.href = 'mailto:juan.fernandez@pursuit.org' }
 
@@ -651,7 +651,7 @@ export default function Home() {
                 className="text-5xl text-white"
                 style={{ fontFamily: "'Instrument Serif', serif", fontStyle: 'italic' }}
               >
-                2×
+                3×
               </p>
               <p className="text-white/50 text-sm mt-1">Hackathon Winner</p>
             </div>

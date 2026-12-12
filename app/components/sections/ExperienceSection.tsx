@@ -11,7 +11,7 @@ const items = [
     tagline: 'Less than 5%\nget in.\nI did.',
     bullets: [
       'Full-stack AI engineering — React, Node.js, Python, PostgreSQL',
-      'Built & shipped multiple AI products, won 2 hackathons',
+      'Built & shipped multiple AI products, won 3 hackathons',
       'Working on the hardest problems in the room',
     ],
   },

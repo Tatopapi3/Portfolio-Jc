@@ -557,7 +557,7 @@ function Experience() {
   const roles = [
     { year: '2025–Now', title: 'AI Copilot Fellow', company: 'Pursuit · NYC' },
     { year: '2018–2025', title: 'Technical Recruiter',  company: 'LN Talent Partners' },
-    { year: '2026',     title: 'Hackathon Winner × 2', company: 'Amplif.ai · NYC'    },
+    { year: '2026',     title: 'Hackathon Winner × 3', company: 'Amplif.ai · SnowAngel'    },
   ]
 
   return (
