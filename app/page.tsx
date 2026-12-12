@@ -590,7 +590,7 @@ export default function Home() {
                 className="text-5xl text-white"
                 style={{ fontFamily: "'Instrument Serif', serif", fontStyle: 'italic' }}
               >
-                6
+                7
               </p>
               <p className="text-white/50 text-sm mt-1">Years in Tech Recruiting</p>
             </div>
@@ -599,9 +599,9 @@ export default function Home() {
                 className="text-5xl text-white"
                 style={{ fontFamily: "'Instrument Serif', serif", fontStyle: 'italic' }}
               >
-                7
+                2×
               </p>
-              <p className="text-white/50 text-sm mt-1">Projects Shipped</p>
+              <p className="text-white/50 text-sm mt-1">Hackathon Winner</p>
             </div>
           </motion.div>
         </div>
