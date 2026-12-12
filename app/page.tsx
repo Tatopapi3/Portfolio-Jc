@@ -16,7 +16,7 @@ const PROJECTS = [
     iconColor: 'text-yellow-400/60',
     title:     'Amplif.ai',
     desc:      'Hyperlocal NYC community platform — won 2 consecutive hackathons',
-    descHero:  'Hyperlocal NYC neighbor-connection platform · Hackathon winner',
+    descHero:  'Hyperlocal NYC neighbor-connection platform · Won 2 hackathons in a row',
     tag:       'Claude API · RAG · Won 2×',
     tags:      ['Claude API', 'RAG', 'Next.js'],
     link:      'https://home-block-amplified.lovable.app',
@@ -27,7 +27,7 @@ const PROJECTS = [
     iconLarge: <Snowflake size={32} className="text-sky-300" />,
     iconColor: 'text-sky-300/60',
     title:     'SnowAngel',
-    desc:      'Accessibility-first snow removal marketplace — hackathon winner',
+    desc:      'Accessibility-first snow removal marketplace — won a hackathon',
     descHero:  'Connecting elderly & disabled neighbors with local snow-removal help',
     tag:       'React · Node.js · Won',
     tags:      ['React', 'TypeScript', 'Node.js', 'Express'],
@@ -123,7 +123,7 @@ const STOPS = [
   {
     video: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_092026_dd05b805-ea0f-40b2-8c52-332b88502592.mp4',
     title: 'Hackathon Season',
-    subtitle: 'Amplif.ai and SnowAngel — two consecutive hackathon wins, built under pressure with strangers who became a team overnight.',
+    subtitle: 'Amplif.ai won two hackathons in a row and SnowAngel won another, all built under pressure with strangers who became a team overnight.',
     links: [
       { label: 'Amplif.ai', href: `#${slug('Amplif.ai')}` },
       { label: 'SnowAngel', href: `#${slug('SnowAngel')}` },
