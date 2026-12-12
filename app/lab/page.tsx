@@ -309,7 +309,7 @@ function About() {
         </div>
 
         <ScrollReveal
-          text="Over the last 6 years, I have worked as a technical recruiter placing software engineers and AI practitioners at high-growth startups through LN Talent Partners. Now I build AI-powered products informed by ground-level visibility into what engineers and companies actually need."
+          text="Over the last 7 years, I have worked as a technical recruiter placing software engineers and AI practitioners at high-growth startups through LN Talent Partners. Now I build AI-powered products informed by ground-level visibility into what engineers and companies actually need."
           className="text-[#DEDBC8] leading-tight"
           style={{
             fontFamily: "'Instrument Serif', serif",
@@ -556,7 +556,7 @@ function Experience() {
 
   const roles = [
     { year: '2025–Now', title: 'AI Product Engineer',        company: 'Independent'        },
-    { year: '2019–Now', title: 'Technical Recruiter',  company: 'LN Talent Partners' },
+    { year: '2018–Now', title: 'Technical Recruiter',  company: 'LN Talent Partners' },
     { year: '2026',     title: 'Hackathon Winner × 2', company: 'Amplif.ai · NYC'    },
   ]
 

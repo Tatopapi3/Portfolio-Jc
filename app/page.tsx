@@ -101,7 +101,7 @@ const STOPS = [
   {
     video: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_081127_0992a171-d3c6-4978-8213-0ec5df8b6d63.mp4',
     title: 'Where It Started',
-    subtitle: '6 years placing software engineers and AI practitioners at high-growth startups — technical recruiter by day, always building something on the side.',
+    subtitle: '7 years placing software engineers and AI practitioners at high-growth startups — technical recruiter by day, always building something on the side.',
   },
   {
     video: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_092026_dd05b805-ea0f-40b2-8c52-332b88502592.mp4',
@@ -128,7 +128,7 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
   { label: 'Experiments', href: '/experiments' },
 ]
-const STATS = ['6 Years in Tech Recruiting', '7 Projects Shipped', '2× Hackathon Winner', 'NYC-Based']
+const STATS = ['7 Years in Tech Recruiting', '2× Hackathon Winner', 'NYC-Based']
 
 const goToEmail = () => { window.location.href = 'mailto:juan.fernandez@pursuit.org' }
 
@@ -576,7 +576,7 @@ export default function Home() {
             {...fadeUp(0.30)}
             className="text-white/70 text-lg leading-relaxed mb-12 font-light"
           >
-            6 years placing software engineers and AI practitioners at
+            7 years placing software engineers and AI practitioners at
             high-growth startups. Now building the tools I always wished
             existed. Technical recruiter by day, AI product engineer by night.
           </motion.p>

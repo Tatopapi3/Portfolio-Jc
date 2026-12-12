@@ -17,12 +17,12 @@ const items = [
   },
   {
     role: 'Talent Partner',
-    company: 'LNplus2',
+    company: 'LN Talent Partners',
     period: 'May 2018 – 2025',
     color: '#60a5fa',
-    tagline: '6 years watching\nengineers.\nNow I code.',
+    tagline: '7 years watching\nengineers.\nNow I code.',
     bullets: [
-      'Placed 50+ engineers at Rent the Runway, Splice & others',
+      'Embedded with hiring teams at 50+ startups, incl. Rent the Runway & Splice',
       'AI-driven sourcing → +30% response rate, −25% time-to-hire',
       'Conducted technical assessments across ML, full-stack & DevOps',
     ],
@@ -45,7 +45,7 @@ const items = [
     color: '#a855f7',
     tagline: 'AI before\nit was\neverywhere.',
     bullets: [
-      'Clients: ITX and Thirty Madison',
+      'Clients: The Maze Group and Thirty Madison',
       'Reduced sourcing time 15% through AI-assisted Boolean methods',
     ],
   },

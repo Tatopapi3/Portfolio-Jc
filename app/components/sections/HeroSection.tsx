@@ -505,7 +505,7 @@ export default function HeroSection({
               style={{ fontSize:'0.44em', letterSpacing:'0.04em', marginTop:'0.45em',
                 color: warm ? 'rgba(100,60,5,0.45)' : 'rgba(255,255,255,0.22)',
                 animationDelay:'700ms', opacity:0, animationFillMode:'forwards' }}>
-              6 years of recruiting experience.
+              7 years of recruiting experience.
             </span>
           </h1>
           <p className="max-w-xs mx-auto mb-9 animate-fade-up transition-colors duration-700"

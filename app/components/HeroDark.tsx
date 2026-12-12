@@ -108,7 +108,7 @@ export default function HeroDark({ onSwitch }: Props) {
           <span className="gradient-text">Fernandez</span>
         </h1>
         <p className="text-slate-400 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10">
-          AI builder and technical recruiter with 6 years placing engineers at high-growth startups.
+          AI builder and technical recruiter with 7 years placing engineers at high-growth startups.
           Now shipping AI-powered products through Pursuit&apos;s AI Copilot program.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">
