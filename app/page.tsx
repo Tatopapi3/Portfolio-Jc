@@ -5,6 +5,9 @@ import { motion, AnimatePresence, type Transition } from 'framer-motion'
 import { Brain, Trophy, Snowflake, Building2, Wand2, Zap, FileSearch, Mail, Menu, X } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './components/BrandIcons'
 
+/* The card for a project has this id, so the story tabs can jump straight to it. */
+const slug = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+
 /* ─── Project data ──────────────────────────────────────────────────────── */
 const PROJECTS = [
   {
@@ -101,22 +104,31 @@ const STOPS = [
   {
     video: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_081127_0992a171-d3c6-4978-8213-0ec5df8b6d63.mp4',
     title: 'Where It Started',
-    subtitle: '7 years placing software engineers and AI practitioners at high-growth startups — technical recruiter by day, always building something on the side.',
+    subtitle: '7 years placing software engineers and AI practitioners at high-growth startups — then I moved into building AI products.',
+    links: [{ label: 'Read my story', href: '#about' }],
   },
   {
     video: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_092026_dd05b805-ea0f-40b2-8c52-332b88502592.mp4',
     title: 'Hackathon Season',
     subtitle: 'Amplif.ai and SnowAngel — two consecutive hackathon wins, built under pressure with strangers who became a team overnight.',
+    links: [
+      { label: 'Amplif.ai', href: `#${slug('Amplif.ai')}` },
+      { label: 'SnowAngel', href: `#${slug('SnowAngel')}` },
+    ],
   },
   {
     video: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_081042_df7202bf-bd80-4b2b-bbc6-1f09ba2870e9.mp4',
     title: 'Building in Production',
     subtitle: 'VibePath, Clean Hour, TalentFlow, Property-OS, Mentorful — five real, shipped products, not portfolio filler.',
+    links: ['VibePath', 'Clean Hour', 'TalentFlow', 'Property-OS', 'Mentorful'].map(t => ({ label: t, href: `#${slug(t)}` })),
   },
   {
     video: 'https://videos.pexels.com/video-files/3029469/3029469-hd_1920_1080_24fps.mp4',
     title: "What's Next",
-    subtitle: "Open to AI product engineer roles, freelance projects, and collaborations that push what's possible.",
+    subtitle: "A ninja game built in Unreal Engine is next. Stay tuned. Meanwhile I'm open to AI product engineer roles, freelance projects, and collaborations that push what's possible.",
+    links: [],
+    // Shown as a teaser until the project exists. Give it an href to turn it into a link.
+    comingSoon: { label: 'Ninja game · Unreal Engine · Stay tuned' } as { label: string; href?: string },
   },
 ] as const
 
@@ -169,6 +181,8 @@ export default function Home() {
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
 
+        html { scroll-behavior: smooth; }
+        .project-card:target { box-shadow: 0 0 0 2px rgba(255,255,255,0.55), 0 0 40px rgba(255,255,255,0.18); }
         .liquid-glass {
           background: rgba(255,255,255,0.01);
           background-blend-mode: luminosity;
@@ -379,7 +393,7 @@ export default function Home() {
             {/* Badge */}
             <div className="liquid-glass rounded-full px-4 py-2 mb-8">
               <span className="text-sm" style={{ fontFamily: 'system-ui, sans-serif', color: heroColor, opacity: 0.85 }}>
-                AI Product Engineer &amp; Technical Recruiter · NYC
+                AI Product Engineer · Former Technical Recruiter · NYC
               </span>
             </div>
 
@@ -403,7 +417,7 @@ export default function Home() {
                 {/* Semi-opaque glass panel + heavier weight so the copy stays readable
                     as the video behind it changes */}
                 <p
-                  className="text-base max-w-xl mb-10 font-medium leading-relaxed rounded-2xl px-6 py-4"
+                  className="text-base max-w-xl mb-6 font-medium leading-relaxed rounded-2xl px-6 py-4"
                   style={{
                     fontFamily: 'system-ui, sans-serif',
                     color: heroColor,
@@ -415,13 +429,35 @@ export default function Home() {
                 >
                   {STOPS[activeVideo].subtitle}
                 </p>
+
+                {/* Where this stop of the story leads */}
+                {(() => {
+                  const stop: typeof STOPS[number] = STOPS[activeVideo]
+                  const chip = 'liquid-glass rounded-full px-3.5 py-1.5 text-xs sm:px-5 sm:py-2 sm:text-sm font-medium transition-colors'
+                  const style = { fontFamily: 'system-ui, sans-serif', color: heroColor, textShadow }
+                  const soon = 'comingSoon' in stop ? stop.comingSoon : null
+                  return (
+                    <nav aria-label={`${stop.title} projects`} className="flex flex-wrap justify-center gap-2 sm:gap-3 mb-6 sm:mb-10 max-w-2xl">
+                      {stop.links.map(l => (
+                        <a key={l.href} href={l.href} className={`${chip} hover:bg-white/15`} style={style}>
+                          {l.label} <span aria-hidden>→</span>
+                        </a>
+                      ))}
+                      {soon && (soon.href ? (
+                        <a href={soon.href} className={`${chip} hover:bg-white/15`} style={style}>{soon.label} <span aria-hidden>→</span></a>
+                      ) : (
+                        <span className={`${chip} opacity-90`} style={style}>{soon.label}</span>
+                      ))}
+                    </nav>
+                  )
+                })()}
               </motion.div>
             </AnimatePresence>
 
             {/* Primary CTA */}
             <button
               onClick={goToEmail}
-              className="liquid-glass rounded-full px-10 py-4 font-medium text-base hover:bg-white/10 transition-colors mb-10"
+              className="liquid-glass rounded-full px-8 py-3 sm:px-10 sm:py-4 font-medium text-base hover:bg-white/10 transition-colors mb-6 sm:mb-10"
               style={{ fontFamily: 'system-ui, sans-serif', color: heroColor }}
             >
               Let&apos;s Build Something →
@@ -438,10 +474,12 @@ export default function Home() {
                     className="text-xs sm:text-sm pb-1 border-b-2 transition-all duration-300"
                     style={{
                       fontFamily: 'system-ui, sans-serif',
-                      color: heroColor,
+                      // The tabs sit on the dark train floor under every video, so they stay white
+                      // even on the slide where the headline switches to a dark palette.
+                      color: '#ffffff',
                       opacity: active ? 1 : 0.8,
-                      textShadow,
-                      borderColor: active ? heroColor : 'transparent',
+                      textShadow: '0 1px 10px rgba(0,0,0,0.7)',
+                      borderColor: active ? '#ffffff' : 'transparent',
                       fontWeight: active ? 700 : 500,
                     }}
                     onMouseEnter={e => { if (!active) e.currentTarget.style.opacity = '1' }}
@@ -455,7 +493,7 @@ export default function Home() {
           </div>
 
           {/* ── Bottom stats ─────────────────────────────────────────────── */}
-          <div className="pb-8 px-6 flex justify-center">
+          <div className="pb-20 md:pb-8 px-6 flex justify-center">
             <div
               className="flex items-center gap-3 sm:gap-4 flex-wrap justify-center text-white/90 text-xs sm:text-sm font-medium"
               style={{ fontFamily: 'system-ui, sans-serif', textShadow: '0 1px 10px rgba(0,0,0,0.65)' }}
@@ -494,8 +532,9 @@ export default function Home() {
           {PROJECTS.map((p, i) => (
             <motion.div
               key={p.title}
+              id={slug(p.title)}
               {...fadeUp(i * 0.15)}
-              className="liquid-glass rounded-2xl p-8 mb-6 flex items-start gap-6 hover:bg-white/5 transition-all"
+              className="project-card scroll-mt-24 liquid-glass rounded-2xl p-8 mb-6 flex items-start gap-6 hover:bg-white/5 transition-all"
             >
               {/* Large icon */}
               <div className="liquid-glass rounded-2xl p-4 shrink-0">
@@ -578,7 +617,7 @@ export default function Home() {
           >
             7 years placing software engineers and AI practitioners at
             high-growth startups. Now building the tools I always wished
-            existed. Technical recruiter by day, AI product engineer by night.
+            existed. A former technical recruiter, now an AI product engineer.
           </motion.p>
 
           <motion.div

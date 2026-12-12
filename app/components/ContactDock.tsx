@@ -15,7 +15,7 @@ export default function ContactDock() {
   return (
     <nav
       aria-label="Contact links"
-      className="fixed z-40 bottom-24 right-4 md:bottom-6 md:right-6 flex items-center gap-1 rounded-full border border-white/15 bg-black/55 backdrop-blur-md p-1.5 shadow-lg shadow-black/30"
+      className="fixed z-40 bottom-3 right-3 md:bottom-6 md:right-6 max-md:[@media(max-height:700px)]:hidden flex items-center gap-1 rounded-full border border-white/15 bg-black/55 backdrop-blur-md p-1.5 shadow-lg shadow-black/30"
     >
       {LINKS.map(({ label, href, Icon, external }) => (
         <a

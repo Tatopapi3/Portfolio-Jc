@@ -102,13 +102,13 @@ export default function HeroDark({ onSwitch }: Props) {
 
       {/* Content */}
       <div className="relative z-10 max-w-3xl">
-        <p className="section-label mb-4">AI Builder · Technical Recruiter · New York, NY</p>
+        <p className="section-label mb-4">AI Product Engineer · Former Technical Recruiter · New York, NY</p>
         <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight tracking-tight">
           Juan<br />
           <span className="gradient-text">Fernandez</span>
         </h1>
         <p className="text-slate-400 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto mb-10">
-          AI builder and technical recruiter with 7 years placing engineers at high-growth startups.
+          AI product engineer and former technical recruiter with 7 years placing engineers at high-growth startups.
           Now shipping AI-powered products through Pursuit&apos;s AI Copilot program.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-4">

@@ -12,7 +12,7 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: "Juan Portfolio",
-  description: "AI Product Engineer. Building full-stack AI products at Pursuit. Technical Recruiter turned engineer. New York, NY.",
+  description: "AI Product Engineer. Building full-stack AI products at Pursuit. Former technical recruiter turned engineer. New York, NY.",
 };
 
 export default function RootLayout({
