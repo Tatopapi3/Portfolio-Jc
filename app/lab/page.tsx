@@ -78,13 +78,13 @@ const PROJECTS = [
   },
   {
     num: '07', year: '2026',
-    title: 'Moundvisit AI',
+    title: 'MoundVisit AI',
     Icon: Brain, iconClass: 'text-cyan-400',
     href: 'https://mound-visit-ai.vercel.app',
     items: [
       'Baseball mechanics coaching powered by AI',
-      'Smartphone video upload and analysis',
-      'Covers pitching, hitting, fielding and catching',
+      'Upload a smartphone video, get frame-based AI feedback',
+      'Drill library and side-by-side comparison of two swings',
     ],
   },
 ] as const
@@ -555,7 +555,7 @@ function Experience() {
   const inView = useInView(ref, { once: true, margin: '-80px' })
 
   const roles = [
-    { year: '2025–Now', title: 'AI Product Engineer',        company: 'Independent'        },
+    { year: '2025–Now', title: 'AI Copilot Fellow', company: 'Pursuit · NYC' },
     { year: '2018–2025', title: 'Technical Recruiter',  company: 'LN Talent Partners' },
     { year: '2026',     title: 'Hackathon Winner × 2', company: 'Amplif.ai · NYC'    },
   ]

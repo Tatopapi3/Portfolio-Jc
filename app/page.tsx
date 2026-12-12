@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence, type Transition } from 'framer-motion'
-import { Brain, Trophy, Snowflake, Building2, Wand2, Zap, FileSearch, Mail, Menu, X } from 'lucide-react'
+import { Brain, Trophy, Snowflake, Building2, Wand2, Zap, FileSearch, Activity, Mail, Menu, X } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './components/BrandIcons'
 
 /* The card for a project has this id, so the story tabs can jump straight to it. */
@@ -96,6 +96,19 @@ const PROJECTS = [
     repo:      'https://github.com/Tatopapi3/mentorful-app',
     note:      'Capstone for a real edtech client, built as tech lead of a 4-person team. The demo is protected by an access code because it is client work. Contact me for the code.',
   },
+  {
+    icon:      <Activity size={20} className="text-emerald-400" />,
+    iconLarge: <Activity size={32} className="text-emerald-400" />,
+    iconColor: 'text-emerald-400/60',
+    title:     'MoundVisit AI',
+    desc:      'Baseball mechanics coach: upload a swing or pitch video, get AI feedback, drills, and a side-by-side comparison of two sessions',
+    descHero:  'Upload a clip, get coaching feedback, and track your progress',
+    tag:       'Next.js · Claude API · Supabase',
+    tags:      ['Next.js', 'Claude API (vision)', 'Supabase'],
+    link:      'https://mound-visit-ai.vercel.app',
+    repo:      'https://github.com/Tatopapi3/MoundVisitAi',
+    note:      'Analysis and drills work without an account. Sign-in and the leaderboard are paused while I move the database to a paid plan.',
+  },
 ] as const
 
 /* ─── Hero "train stops" — each swaps the background video AND the headline/
@@ -119,8 +132,8 @@ const STOPS = [
   {
     video: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_081042_df7202bf-bd80-4b2b-bbc6-1f09ba2870e9.mp4',
     title: 'Building in Production',
-    subtitle: 'VibePath, Clean Hour, TalentFlow, Property-OS, Mentorful — five real, shipped products, not portfolio filler.',
-    links: ['VibePath', 'Clean Hour', 'TalentFlow', 'Property-OS', 'Mentorful'].map(t => ({ label: t, href: `#${slug(t)}` })),
+    subtitle: 'VibePath, Clean Hour, TalentFlow, Property-OS, Mentorful, MoundVisit — real products with live links, not portfolio filler.',
+    links: ['VibePath', 'Clean Hour', 'TalentFlow', 'Property-OS', 'Mentorful', 'MoundVisit AI'].map(t => ({ label: t, href: `#${slug(t)}` })),
   },
   {
     video: 'https://videos.pexels.com/video-files/3029469/3029469-hd_1920_1080_24fps.mp4',
