@@ -69,7 +69,7 @@ const PROJECTS = [
     num: '06', year: '2026',
     title: 'TalentFlow',
     Icon: FileSearch, iconClass: 'text-rose-400',
-    href: 'https://github.com/Tatopapi3/talentflow-agent',
+    href: 'https://talentflow-demo-265875573641.us-east1.run.app',
     items: [
       'AI agent that pre-screens resumes against a job description',
       'Cites the exact resume evidence behind every verdict',

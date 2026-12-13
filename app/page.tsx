@@ -80,8 +80,9 @@ const PROJECTS = [
     descHero:  'Cites evidence for every match — never auto-rejects a candidate',
     tag:       'Python · Claude API · Strands',
     tags:      ['Python', 'Claude API', 'Strands Agents'],
-    link:      'https://github.com/Tatopapi3/talentflow-agent',
-    note:      'Runs locally, no hosted demo. Setup and a test suite are in the README.',
+    link:      'https://talentflow-demo-265875573641.us-east1.run.app',
+    repo:      'https://github.com/Tatopapi3/talentflow-agent',
+    note:      'Public demo on Google Cloud Run, using fictional sample resumes and capped at a few screenings per visitor per day. The first load can take about 15 seconds while it wakes up.',
   },
   {
     icon:      <Brain size={20} className="text-cyan-400" />,

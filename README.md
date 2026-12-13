@@ -14,7 +14,7 @@ problem/solution/features writeup for that cycle, kept in this repo.
 |---|---|---|---|---|
 | 1 | [VibePath](https://github.com/Tatopapi3/VibePath) | Closes the "AI can generate it" vs. "I actually understand it" gap — builds an app from a prompt, then teaches the concepts behind it | [Live](https://vibepath-olive.vercel.app) | [cycle-1/](cycle-1/README.md) |
 | 2 | [Clean Hour](https://github.com/Tatopapi3/clean-hour) | Shows when clean energy is actually worth it — combines real-time grid carbon intensity with live electricity pricing across CA, TX, and NY | [Live](https://clean-hour.vercel.app) | [cycle-2/](cycle-2/README.md) |
-| 3 | [TalentFlow](https://github.com/Tatopapi3/talentflow-agent) | Advisory resume-screening agent with a mandatory human checkpoint before any reject — cites evidence, never auto-rejects a candidate | — (runs locally) | [cycle-3/](cycle-3/README.md) |
+| 3 | [TalentFlow](https://talentflow-demo-265875573641.us-east1.run.app) ([code](https://github.com/Tatopapi3/talentflow-agent)) | Advisory resume-screening agent with a mandatory human checkpoint before any reject — cites evidence, never auto-rejects a candidate | — (runs locally) | [cycle-3/](cycle-3/README.md) |
 | 4 | Property-OS (private team repo) | Real-estate command center — turns a messy CSV lead list into a ranked, evidence-backed "who to contact today" briefing | [Live](https://property-os-morning-briefing.property-os.workers.dev) (opens to a sign-in screen) | [cycle-4/](cycle-4/README.md) |
 
 ## Pages
