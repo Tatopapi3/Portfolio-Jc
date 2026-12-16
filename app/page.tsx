@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence, type Transition } from 'framer-motion'
-import { Brain, Trophy, Snowflake, Building2, Wand2, Zap, FileSearch, Activity, Mail, Menu, X } from 'lucide-react'
+import { Brain, Trophy, Snowflake, Building2, Wand2, Zap, FileSearch, Activity, Languages, Mail, Menu, X } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './components/BrandIcons'
 
 /* The card for a project has this id, so the story tabs can jump straight to it. */
@@ -34,6 +34,19 @@ const PROJECTS = [
     tags:      ['Next.js', 'Claude API', 'Supabase'],
     link:      'https://vibepath-olive.vercel.app',
     repo:      'https://github.com/Tatopapi3/VibePath',
+  },
+  {
+    icon:      <Languages size={20} className="text-fuchsia-400" />,
+    iconLarge: <Languages size={32} className="text-fuchsia-400" />,
+    iconColor: 'text-fuchsia-400/60',
+    title:     'TalkLengua',
+    desc:      'AI language tutor you can talk to: Korean course live (Hangul, grammar, pronunciation quests, AI conversation), Portuguese next',
+    descHero:  'Speak, get corrected, and have your pronunciation graded. Korean first, Portuguese next',
+    tag:       'Next.js · Claude API · Supabase',
+    tags:      ['Next.js', 'Claude API', 'Supabase', 'Speech recognition'],
+    link:      'https://hyeotalk.vercel.app',
+    repo:      'https://github.com/Tatopapi3/TalkLengua#readme',
+    note:      'The Korean course is complete and playable; the Portuguese course is in progress. The app is branded HyeoTalk. Use Chrome for the microphone features.',
   },
   {
     icon:      <FileSearch size={20} className="text-rose-400" />,
@@ -133,8 +146,8 @@ const STOPS = [
   {
     video: 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260702_081042_df7202bf-bd80-4b2b-bbc6-1f09ba2870e9.mp4',
     title: 'Building in Production',
-    subtitle: 'Mentorful, VibePath, TalentFlow, Clean Hour, MoundVisit, Property-OS — real products with live links, not portfolio filler.',
-    links: ['Mentorful', 'VibePath', 'TalentFlow', 'Clean Hour', 'MoundVisit AI', 'Property-OS'].map(t => ({ label: t, href: `#${slug(t)}` })),
+    subtitle: 'Mentorful, VibePath, TalkLengua, TalentFlow, Clean Hour, MoundVisit, Property-OS — real products with live links, not portfolio filler.',
+    links: ['Mentorful', 'VibePath', 'TalkLengua', 'TalentFlow', 'Clean Hour', 'MoundVisit AI', 'Property-OS'].map(t => ({ label: t, href: `#${slug(t)}` })),
   },
   {
     video: 'https://videos.pexels.com/video-files/3029469/3029469-hd_1920_1080_24fps.mp4',
