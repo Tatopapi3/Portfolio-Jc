@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence, type Transition } from 'framer-motion'
-import { Brain, Trophy, Snowflake, Building2, Wand2, Zap, FileSearch, Activity, Languages, Mail, Menu, X } from 'lucide-react'
+import { Brain, Trophy, Snowflake, Building2, Wand2, Zap, FileSearch, Activity, Languages, CalendarClock, Compass, Mail, Menu, X } from 'lucide-react'
 import { GithubIcon, LinkedinIcon } from './components/BrandIcons'
 
 /* The card for a project has this id, so the story tabs can jump straight to it. */
@@ -40,13 +40,13 @@ const PROJECTS = [
     iconLarge: <Languages size={32} className="text-fuchsia-400" />,
     iconColor: 'text-fuchsia-400/60',
     title:     'TalkLengua',
-    desc:      'AI language tutor you can talk to: Korean course live (Hangul, grammar, pronunciation quests, AI conversation), Portuguese next',
-    descHero:  'Speak, get corrected, and have your pronunciation graded. Korean first, Portuguese next',
+    desc:      'AI language tutor you can talk to: Korean (Hangul, 13 grammar units, pronunciation quests) and Brazilian Portuguese (sounds, 10 grammar units, quests), with an AI conversation partner and corrections',
+    descHero:  'Speak, get corrected, and have your pronunciation graded. Korean and Portuguese',
     tag:       'Next.js · Claude API · Supabase',
     tags:      ['Next.js', 'Claude API', 'Supabase', 'Speech recognition'],
-    link:      'https://hyeotalk.vercel.app',
+    link:      'https://talklengua.vercel.app',
     repo:      'https://github.com/Tatopapi3/TalkLengua#readme',
-    note:      'The Korean course is complete and playable; the Portuguese course is in progress. The app is branded HyeoTalk. Use Chrome for the microphone features.',
+    note:      'Korean and Portuguese courses are playable. Use Chrome for the microphone features.',
   },
   {
     icon:      <FileSearch size={20} className="text-rose-400" />,
@@ -98,6 +98,32 @@ const PROJECTS = [
     link:      'https://property-os-morning-briefing.property-os.workers.dev',
     // Team repo is private, so no source link. The live app opens to a sign-in screen.
     note:      'Team build. The live app opens to a sign-in screen, so create an account to explore it.',
+  },
+  {
+    icon:      <CalendarClock size={20} className="text-indigo-400" />,
+    iconLarge: <CalendarClock size={32} className="text-indigo-400" />,
+    iconColor: 'text-indigo-400/60',
+    title:     'Deadline Dashboard',
+    desc:      'Personal deadline tracker ranked by real urgency, with recurring deadlines, reminders, calendar export and two small Claude features',
+    descHero:  'Everything that is due, in one place, ranked by urgency',
+    tag:       'Next.js · Tailwind · Claude API',
+    tags:      ['Next.js', 'Tailwind', 'Claude API', 'Vitest'],
+    link:      'https://deadline-dashboard-one.vercel.app',
+    repo:      'https://github.com/Tatopapi3/deadline-dashboard#readme',
+    note:      'No sign-up: your deadlines stay in your browser. 116 tests run in three time zones in CI.',
+  },
+  {
+    icon:      <Compass size={20} className="text-teal-400" />,
+    iconLarge: <Compass size={32} className="text-teal-400" />,
+    iconColor: 'text-teal-400/60',
+    title:     'MVP Clarity',
+    desc:      'Guided, AI-assisted flow that turns a raw idea into three competing MVP lanes, scores them with weighted criteria, and ends in a one-page commitment',
+    descHero:  'Decide what is worth building first',
+    tag:       'React · Vite · Supabase · Claude API',
+    tags:      ['React', 'Vite', 'Supabase', 'Claude API'],
+    link:      'https://mvp-clarity.vercel.app',
+    repo:      'https://github.com/Tatopapi3/mvp-clarity#readme',
+    note:      'Sign in with an email to try the full flow.',
   },
   {
     icon:      <Snowflake size={20} className="text-sky-300" />,
