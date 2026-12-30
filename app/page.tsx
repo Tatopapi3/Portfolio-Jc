@@ -21,7 +21,7 @@ const PROJECTS = [
     tags:      ['Next.js', 'Supabase', 'TypeScript', 'PowerPoint/PDF reports'],
     link:      'https://team-mentorful-demo.vercel.app',
     repo:      'https://github.com/Tatopapi3/mentorful-app',
-    note:      'Capstone for a real edtech client, built as tech lead of a 4-person team. The demo is protected by an access code because it is client work. Contact me for the code.',
+    note:      'Capstone for a real edtech client, built as tech lead of a 4-person team. The live demo is open to everyone and runs on sample data, so click in and play with it.',
   },
   {
     icon:      <Wand2 size={20} className="text-violet-400" />,

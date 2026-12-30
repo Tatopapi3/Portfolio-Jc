@@ -33,7 +33,7 @@ builds above:
 
 - **Amplif.ai** — hyperlocal NYC neighbor-connection platform, winner of 2 consecutive hackathons
 - **SnowAngel** — accessibility-first snow removal marketplace, hackathon winner ([live](https://snow-angel.vercel.app/), [code](https://github.com/Tatopapi3/Snow-Angel))
-- **Mentorful** — peer teacher co-mentoring: Culture Scan survey, teacher pairing, leadership dashboards and PowerPoint/PDF reports; capstone for a real edtech client (Next.js, Supabase, TypeScript) ([demo](https://team-mentorful-demo.vercel.app), access code required, [code](https://github.com/Tatopapi3/mentorful-app))
+- **Mentorful** — peer teacher co-mentoring: Culture Scan survey, teacher pairing, leadership dashboards and PowerPoint/PDF reports; capstone for a real edtech client (Next.js, Supabase, TypeScript) ([live demo](https://team-mentorful-demo.vercel.app), open to everyone, sample data, [code](https://github.com/Tatopapi3/mentorful-app))
 
 ## Tech stack
 
